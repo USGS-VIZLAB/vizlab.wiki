@@ -1,4 +1,4 @@
-# Setup for less annoying/disruptive GitHub email notifications
+Here's how to configure your email for less annoying/disruptive GitHub email notifications.
 
 This will make anything that is NOT a mention, assignment, or something you created pop-up as a read email.
 
