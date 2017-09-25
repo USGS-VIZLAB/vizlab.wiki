@@ -1,4 +1,4 @@
-Here's how to configure your email for less annoying/disruptive GitHub email notifications.
+Here's how to configure your Google email for less annoying/disruptive GitHub email notifications.
 
 This will make anything that is NOT a mention, assignment, or something you created pop-up as a read email.
 
@@ -11,3 +11,5 @@ This will make anything that is NOT a mention, assignment, or something you crea
 * Check "Mark as read"
 * Check "Apply the label" and choose your GitHub label ("github")
 * Then click "Update filter"
+
+You can also just unwatch the repo on GitHub, but with the above fix you can review your emails later to see what you missed. All depends on your personal workflow preferences.
