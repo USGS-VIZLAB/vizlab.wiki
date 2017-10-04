@@ -1,0 +1,1 @@
+URLs for previewing, sharing, and building vizzies can be found [here](https://docs.google.com/document/d/1IqiaMWrYMASFWr6ZPysoS92d7v-zIKfAJtxVylo76h8). If you need and don't have access to that document, ask a vizlab core member to give you access.
