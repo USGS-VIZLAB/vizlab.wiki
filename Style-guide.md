@@ -19,7 +19,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 
 Within the constraints of efficiency and practicality, and allowing for exceptions:
 
-1. Fetch functions should preserve a raw or near-raw data format. If you do any processing, limit it to actions you're sure no one will need to revise during the viz sprint, so that downloads can be infrequent.
-1. Process functions should bring the data all the way from just-fetched to visualization-ready. As much as possible, say 'yes' to tabular and spatial data manipulation, 'no' to SVG, CSS, and JavaScript. It's fine for there to be 2+ process phases for a single dataset.
+1. Fetch functions should preserve a raw or near-raw data format. Limit any processing to actions you're sure no one will need to revise during the viz sprint, so that downloads can be infrequent.
+1. The process phase should bring the data all the way from just-fetched to visualization-ready. As much as possible, say 'yes' to tabular and spatial data manipulation, 'no' to SVG, CSS, and JavaScript. There can be 2+ process phases for a single dataset.
 1. Visualization functions should produce static (but interaction-ready) graphics.
 1. The publish phase is the ideal place for layout, styling, and interactivity.
