@@ -12,7 +12,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 
 ## Organization
 
-1. In JavaScript, use namespacing to put related things together and to keep variables localized
+1. In JavaScript, use namespacing to put related things together and to keep variables localized.
 1. Fetch/process/visualize functions should each produce a single file (at the viz 'location') for the sake of clean dependency management.
 
 ## Handoffs between stages
