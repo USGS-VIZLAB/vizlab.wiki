@@ -17,7 +17,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 
 ## Handoffs between stages
 
-Within the constraints of efficiency and practicality, and allowing for exceptions:
+The fetch/process/visualization/publish phases are conceptually distinct. Within the constraints of efficiency and practicality, and allowing for exceptions, here is what each phase should produce:
 
 1. Fetch functions should preserve a raw or near-raw data format. Limit any processing to actions you're sure no one will need to revise during the viz sprint, so that downloads can be infrequent.
 1. The process phase should bring the data all the way from just-fetched to visualization-ready. As much as possible, say 'yes' to tabular and spatial data manipulation, 'no' to SVG, CSS, and JavaScript. There can be 2+ process phases for a single dataset.
