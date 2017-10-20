@@ -25,3 +25,4 @@ Here are scenarios and vizlab behaviors for an example viz item with `id: cars-d
 - remote timestamp = The `dateUploaded` of the file on ScienceBase. If this value differs from the _contents_ of vizlab/make/timestamps/cars-data, when `fetchTimestamp: true` and assuming fetchTimestamp.sciencebase is implemented correctly, then vizlab/make/timestamps/cars-datawill be updated and that will cause your computer to download the modified data to cache/fetch/cars-data.csv.
 - code timestamp = The maximum (latest) timestamp on cache/config/cars-data.rds and scripts/fetch/cars.R, where cache/config/cars-data.rds is updated if the viz.yaml block for `cars-data` is edited
 - on `make -f vizlab/make/fetch.make cars-data` = what happens when you call `make -f vizlab/make/fetch.make cars-data` (after calling `createMakefile()` or `make fetch`)
+
