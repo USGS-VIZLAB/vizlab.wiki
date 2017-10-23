@@ -31,3 +31,46 @@ full_log <- getLog('item-name')
 ``` 
 
 Once you are able to complete the build, see https://github.com/USGS-VIZLAB/vizlab/wiki/Previewing-visualizations to view the results.
+
+## While developing vizlab
+
+If you've updated the vizlab package and want to try the new code in an open R session for a vizzy, run
+```r
+detach("package:vizlab", unload = TRUE)
+library(vizlab)
+```
+and the new code will then be available.
+
+## Debugging with remake
+
+Vizlab allows you to build individual viz items at the R console by calling the phase-specific function on the viz item:
+```r
+fetch('iris-data')
+process('cuyahoga')
+```
+
+With remake, you will also soon be able to call `vizmake` on any viz item and/or its file location. The difference between calling `vizmake` and, say, `process` is that `vizmake` will build any out-of-date upstream dependencies first.
+```r
+vizmake('data/iris.csv')
+vizmake('iris-data') # coming soon
+```
+If it's a data file, you can then call readData on the file name to bring the data into R for inspection.
+```r
+dat <- readData('iris-data')
+```
+
+When debugging functions within the R or remake systems, you have two good options. You can insert this line within the function you want to debug:
+```r
+browser()
+```
+
+or you can tell R to debug a specific function and then run `vizmake`, `publish`, etc. as usual:
+```r
+debug(vizlab:::visualize.qTDS)
+visualize('cuyahogaFig') # or:
+vizmake('cuyahogaFig')
+```
+and then when you're done debugging:
+```r
+undebug(vizlab:::visualize.qTDS)
+```
