@@ -8,7 +8,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 1. R variable names: snake case, e.g., `county_centroids`
 1. File names: `scripts/process/process.transpose_yahara.R`, `cache/fetch/watershed_boundaries.Rds`
 1. CSS classes and IDs: kebab case, e.g., `fig-text`
-1. JavaScript functions and variables: camel case, e.g., `playButton`, `runDemo`
+1. JavaScript functions and variables: camel case, e.g., `playButtonInfo`, `runDemo`
 
 ## Organization
 
