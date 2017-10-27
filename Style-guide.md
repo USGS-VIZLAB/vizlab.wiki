@@ -3,7 +3,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 ## Naming conventions
 
 1. Viz.yaml element ids: `{super_explicit_name}`, e.g., `transposed_yahara_geom_mobile`. Use and encourage your teammates to use highly informative names.
-1. R functions that build viz.yaml elements: `{phase}.{step_id}()`, e.g., `process.transpose_yahara()`
+1. R functions that build viz.yaml elements: `{phase}.{step_id}()`, e.g., `process.transposed_yahara_geom()`
 1. Other R function names: snake case, e.g., `bbox_to_polygon()`
 1. R variable names: snake case, e.g., `county_centroids`
 1. File names: `scripts/process/process.transpose_yahara.R`, `cache/fetch/watershed_boundaries.Rds`
