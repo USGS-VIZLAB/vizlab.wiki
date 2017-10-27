@@ -2,13 +2,13 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 
 ## Naming conventions
 
-1. Viz.yaml element ids: `{phase}_{step_id}`, e.g., `process_my_element_mobile`
-1. R functions that build viz.yaml elements: `{phase}.{step_id}()`, e.g., `process.my_element()`
-1. Other R function names: snake case, e.g., `my_function_name()`
-1. R variable names: snake case, e.g., `my_variable_name`
-1. File names: `scripts/process/process.my_element.R`, `cache/fetch_watershed_boundaries.tsv`
+1. Viz.yaml element ids: `{super_explicit_name}`, e.g., `transposed_yahara_geom_mobile`. Use and encourage your teammates to use highly informative names.
+1. R functions that build viz.yaml elements: `{phase}.{step_id}()`, e.g., `process.transpose_yahara()`
+1. Other R function names: snake case, e.g., `bbox_to_polygon()`
+1. R variable names: snake case, e.g., `county_centroids`
+1. File names: `scripts/process/process.transpose_yahara.R`, `cache/fetch/watershed_boundaries.Rds`
 1. CSS classes and IDs: kebab case, e.g., `fig-text`
-1. JavaScript functions and variables: camel case, e.g., `myVariableName`, `myFunctionName`
+1. JavaScript functions and variables: camel case, e.g., `playButton`, `runDemo`
 
 ## Organization
 
