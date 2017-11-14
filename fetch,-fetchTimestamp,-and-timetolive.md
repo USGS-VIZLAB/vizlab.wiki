@@ -47,11 +47,10 @@ fetcher: file
 
 # `timetolive` and preferences.yaml
 
-Your `timetolive` settings live in an optional, local file named preferences.yaml. If you create this file, format it like this:
+Your `timetolive` settings live in an optional, local file named preferences.yaml. If you create this file, format it like this (where `cuyahoga` and `iris_data` are IDs of example fetch items from the viz.yaml):
 ```yaml
 timetolive:
-  never_current: 3 hours
   cuyahoga: 1 secs
-  iris: 2 days
+  iris_data: 2 days
 ```
 Don't git commit this file - it may need to be different on other computers or the Jenkins machine. If a fetch item listed in the viz.yaml is missing from this preferences.yaml file (or if preferences.yaml doesn't exist), the `timetolive` for that file will be `0 secs`.
