@@ -42,7 +42,7 @@ fetchTimestamp.myfetcher <- function(viz) {
   # read the URL header and the current timestamp file
   new.timestamp <- headers(HEAD(url))[['last-modified']]
   
-  # Parse the new.timestamp into POSIXct
+  # Parse the new.timestamp into POSIXct for passing to writeTimestamp
   new.timestamp <- parse_http_date(new.timestamp)
   attr(new.timestamp, "tzone") <- "UTC"
 
