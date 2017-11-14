@@ -6,7 +6,7 @@ Because it's time consuming to fetch data during every build, `vizmake()` skips 
 
 * `fetchTimestamp` - The `fetchTimestamp` concept was motivated by datasets that must be fetched from remote data sources, though now we use it for all fetch items. We usually only want to download data files as often as the remote data are changed, so we represent the remote data status with a local timestamp file, then use `fetchTimestamp` to query the remote source for changes in the timestamp. If the remote data haven't changed (as indicated by whether the timestamp has changed), we don't bother refetching the data. If they have changed, we refetch. See the [fetchTimestamp methods](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch,-fetchTimestamp,-and-timetolive#fetchtimestamp-methods) section below.
 
-* `timetolive` - We can further avoid querying a remote source too often by setting the fetch item's `timetolive` to some positive time interval, which causes `vizmake` to wait until that interval has passed until fetching the timestamp, let alone the file. See the [timetolive and preferences.yaml](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch%2C-fetchTimestamp%2C-and-timetolive#timetolive-and-preferences.yaml) section below.
+* `timetolive` - We can further avoid querying a remote source too often by setting the fetch item's `timetolive` to some positive time interval, which causes `vizmake` to wait until that interval has passed until fetching the timestamp, let alone the file. See the [timetolive and preferences.yaml](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch,-fetchTimestamp,-and-timetolive#timetolive-and-preferencesyaml) section below.
 
 # Common needs and solutions
 
