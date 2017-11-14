@@ -9,3 +9,4 @@ Fetch items all have a fetcher, whether you write it or use a built-in fetcher f
 
 Here's how `vizmake` decides whether to [re]fetch a fetch item:
 
+![](https://github.com/aappling-usgs/vizlab/raw/refetch_docs/timestamp_tree.png)
