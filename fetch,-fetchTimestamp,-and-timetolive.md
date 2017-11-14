@@ -8,15 +8,15 @@ Because it's time consuming to fetch data during every build, `vizmake()` skips 
 
 Here's how to set up your `fetcher` and `timetolive` preference to achieve some common goals:
 
-| Desired behavior when `vizmake` is called | Might be desired if your data are | Set `fetcher` to | Set `timetolive` to |
+| Desired behavior when `vizmake` is called | Might be desired if your data are | Set `fetchTimestamp` as | Set `timetolive` to |
 | --- | --- | --- | --- |
-| Only fetch/create once ever (option 1) | Local file or function result, no remote data | Exactly `alwaysCurrent` (similar functions work less well) | Anything at all |
-| Only fetch/create once ever (option 2) | Remote file that will never change | Anything at all | `Inf days` |
-| Fetch every time | Small dataset updated remotely every 2 hours | `neverCurrent`| `0 secs` (or omit) |
-| Fetch if >=3 hours have elapsed since last fetch | Big dataset updated remotely every 5 minutes | `neverCurrent` | `3 hours` |
-| Fetch from ScienceBase only if the file on SB changed | SB file that colleagues will update periodically | `sciencebase` | `0 secs` (or omit) |
-| Fetch from URL only if the remote header's "last-modified" value has changed | Single file at URL | `url` | `0 secs` (or omit) |
-| Fetch from URL with complex structure or no "last-modified" | Complex precip shapefiles, `dataRetrieval` query | custom `fetchTimestamp` method | `0 secs` (or omit) |
+| Only fetch/create once ever (option 1) | Local file or function result, no remote data | `fetchTimestamp.myfetcher <- alwaysCurrent` (exactly this code line) | Anything |
+| Only fetch/create once ever (option 2) | Remote file that will never change | `fetchTimestamp.myfetcher <- [any function]` | `Inf days` |
+| Fetch every time | Small dataset updated remotely every 2 hours | `fetchTimestamp.myfetcher <- neverCurrent` | `0 secs` (or omit) |
+| Fetch if >=3 hours have elapsed since last fetch | Big dataset updated remotely every 5 minutes | `fetchTimestamp.myfetcher <- neverCurrent` | `3 hours` |
+| Fetch from ScienceBase only if the file on SB changed | SB file that colleagues will update periodically | `fetcher: sciencebase` in viz.yaml | `0 secs` (or omit) |
+| Fetch from URL only if the remote header's "last-modified" value has changed | Single file at URL | `fetcher: url` in viz.yaml | `0 secs` (or omit) |
+| Fetch from URL with complex structure or no "last-modified" | Complex precip shapefiles, `dataRetrieval` query | `fetchTimestamp.myfetcher <- [custom method]` | Up to you |
 
 Your `timetolive` settings live in an optional, local file named preferences.yaml. If you create this file, format it like this:
 ```yaml
