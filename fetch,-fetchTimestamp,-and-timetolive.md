@@ -4,9 +4,9 @@ Fetch items all have a `fetch` method, whether you write it or use a built-in fe
 
 Because it's time consuming to fetch data during every build, `vizmake()` skips the fetch when possible. Files are always fetched the first time (to create them) or if their dependencies or arguments in the viz.yaml change. Beyond those basic remake-type controls, we use two further controls to limit unnecessary fetching:
 
-* `fetchTimestamp` - The `fetchTimestamp` concept was motivated by datasets that must be fetched from remote data sources, though now we use it for all fetch items (nearly all, anyway - details later). We usually only want to download downloads as often as the remote dataset is changed, so we represent the remote data status with a local timestamp file, and `fetchTimestamp` is used to query the remote data source for changes in the timestamp. If the remote data haven't changed (as measured by whether the timestamp has changed), we don't bother refetching the data. If they have changed, we refetch. The `fetchTimestamp` method for a viz item is specified by the same viz.yaml argument, `fetcher`, that determines the item's `fetch` method. In other words, every `fetcher` has both a `fetch` method and a `fetchTimestamp` method.
+* `fetchTimestamp` - The `fetchTimestamp` concept was motivated by datasets that must be fetched from remote data sources, though now we use it for all fetch items. We usually only want to download data files as often as the remote data are changed, so we represent the remote data status with a local timestamp file, then use `fetchTimestamp` to query the remote source for changes in the timestamp. If the remote data haven't changed (as indicated by whether the timestamp has changed), we don't bother refetching the data. If they have changed, we refetch. See the [fetchTimestamp methods](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch%2C-fetchTimestamp%2C-and-timetolive/_edit#fetchtimestamp-methods) section below.
 
-* `timetolive` - We can further avoid querying a remote source too often by setting the fetch item's `timetolive` to some positive time interval, which causes `vizmake` to wait until that interval has passed until fetching the timestamp, let alone the file.
+* `timetolive` - We can further avoid querying a remote source too often by setting the fetch item's `timetolive` to some positive time interval, which causes `vizmake` to wait until that interval has passed until fetching the timestamp, let alone the file. See the [timetolive and preferences.yaml](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch%2C-fetchTimestamp%2C-and-timetolive/_edit#timetolive-and-preferences.yaml) section below.
 
 # Common needs and solutions
 
@@ -22,7 +22,24 @@ Here's how to set up your `fetcher` and `timetolive` preference to achieve some 
 | Fetch from URL only if the remote header's "last-modified" value has changed | Single file at URL | `fetcher: url` in viz.yaml | `0 secs` (or omit) |
 | Fetch from URL with complex structure or no "last-modified" | Complex precip shapefiles, `dataRetrieval` query | `fetchTimestamp.myfetcher <- [custom method]` | Up to you |
 
-# timetolive and preferences.yaml
+# `fetchTimestamp` methods
+
+The `fetchTimestamp` method for a viz item is specified by the same viz.yaml argument, `fetcher`, that determines the item's `fetch` method. In other words, every `fetcher` must have both a `fetch` method and a `fetchTimestamp` method. For common and simple use cases, you can set your custom fetchTimestamp method equal to a built-in fetcher like `alwaysCurrent` or `neverCurrent`, whose names describe what those methods assume about the currency of the local timestamp relative to the remote timestamp. Three ways you might define your fetchTimestamp method:
+```r
+fetchTimestamp.myfetcher <- function(viz) {
+  # custom code...
+}
+fetchTimestamp.myfetcher <- alwaysCurrent
+fetchTimestamp.myfetcher <- neverCurrent
+```
+Or you can use built-in pairs of `fetch` and `fetchTimestamp` methods by setting a known `fetcher` in the viz.yaml:
+```yaml
+fetcher: sciencebase
+fetcher: url
+fetcher: file
+```
+
+# `timetolive` and preferences.yaml
 
 Your `timetolive` settings live in an optional, local file named preferences.yaml. If you create this file, format it like this:
 ```yaml
@@ -33,7 +50,7 @@ timetolive:
 ```
 Don't git commit this file - it may need to be different on other computers or the Jenkins machine. If a fetch item listed in the viz.yaml is missing from this preferences.yaml file (or if preferences.yaml doesn't exist), the `timetolive` for that file will be `0 secs`.
 
-# Behind the scenes
+# `vizmake()`'s decision tree
 
 Here's how `vizmake` decides whether to [re]fetch a fetch item:
 
