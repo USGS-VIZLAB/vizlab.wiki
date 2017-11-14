@@ -38,7 +38,7 @@ fetchTimestamp.myfetcher <- function(viz) {
 fetchTimestamp.myfetcher <- alwaysCurrent
 fetchTimestamp.myfetcher <- neverCurrent
 ```
-Or you can use built-in pairs of `fetch` and `fetchTimestamp` methods by setting a known `fetcher` in the viz.yaml:
+Or you can use built-in pairs of `fetch` and `fetchTimestamp` methods by setting a known `fetcher` in the viz.yaml in one of these three ways:
 ```yaml
 fetcher: sciencebase
 fetcher: url
