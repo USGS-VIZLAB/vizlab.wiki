@@ -8,7 +8,7 @@ Because it's time consuming to fetch data during every build, `vizmake()` skips 
 
 Here's how to set up your `fetcher` and `timetolive` preference to achieve some common goals:
 
-| Desired behavior when `vizmake` is called | Might be desired if your data are | Set `fetchTimestamp` as | Set `timetolive` to |
+| Desired behavior when `vizmake` is called | Example use case | Set `fetchTimestamp` as | Set `timetolive` to |
 | --- | --- | --- | --- |
 | Only fetch/create once ever (option 1) | Local file or function result, no remote data | `fetchTimestamp.myfetcher <- alwaysCurrent` (exactly this code line) | Anything |
 | Only fetch/create once ever (option 2) | Remote file that will never change | `fetchTimestamp.myfetcher <- [any function]` | `Inf days` |
