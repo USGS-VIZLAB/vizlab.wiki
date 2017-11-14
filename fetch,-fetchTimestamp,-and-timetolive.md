@@ -16,7 +16,7 @@ Here's how to set up your `fetcher` and `timetolive` preference to achieve some 
 | Fetch if >=3 hours have elapsed since last fetch | Big dataset updated remotely every 5 minutes | `neverCurrent` | `3 hours` |
 | Fetch from ScienceBase only if the file on SB changed | SB file that colleagues will update periodically | `sciencebase` | `0 secs` (or omit) |
 | Fetch from URL only if the remote header's "last-modified" value has changed | Single file at URL | `url` | `0 secs` (or omit) |
-| Fetch from URL with complex structure or no "last-modified" | Complex precip shapefiles | custom `fetchTimestamp` method | `0 secs` (or omit) |
+| Fetch from URL with complex structure or no "last-modified" | Complex precip shapefiles, `dataRetrieval` query | custom `fetchTimestamp` method | `0 secs` (or omit) |
 
 Your `timetolive` settings live in an optional, local file named preferences.yaml. If you create this file, format it like this:
 ```yaml
