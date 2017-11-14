@@ -8,6 +8,12 @@ Because it's time consuming to fetch data during every build, `vizmake()` skips 
 
 * `timetolive` - We can further avoid querying a remote source too often by setting the fetch item's `timetolive` to some positive time interval, which causes `vizmake` to wait until that interval has passed until fetching the timestamp, let alone the file. See the [timetolive and preferences.yaml](https://github.com/USGS-VIZLAB/vizlab/wiki/fetch,-fetchTimestamp,-and-timetolive#timetolive-and-preferencesyaml) section below.
 
+# `vizmake()`'s decision tree
+
+Here's how `vizmake` decides whether to [re]fetch a fetch item:
+
+![](https://github.com/aappling-usgs/vizlab/raw/refetch_docs/timestamp_tree.png)
+
 # Common needs and solutions
 
 Here's how to set up your `fetcher` and `timetolive` preference to achieve some common goals:
@@ -49,9 +55,3 @@ timetolive:
   iris: 2 days
 ```
 Don't git commit this file - it may need to be different on other computers or the Jenkins machine. If a fetch item listed in the viz.yaml is missing from this preferences.yaml file (or if preferences.yaml doesn't exist), the `timetolive` for that file will be `0 secs`.
-
-# `vizmake()`'s decision tree
-
-Here's how `vizmake` decides whether to [re]fetch a fetch item:
-
-![](https://github.com/aappling-usgs/vizlab/raw/refetch_docs/timestamp_tree.png)
