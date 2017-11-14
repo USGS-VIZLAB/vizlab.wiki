@@ -10,7 +10,7 @@ Here's how to set up your `fetcher` and `timetolive` preference to achieve some 
 
 | Desired behavior when `vizmake` is called | Example use case | Set `fetchTimestamp` as | Set `timetolive` to |
 | --- | --- | --- | --- |
-| Only fetch/create once ever (option 1) | Local file or function result, no remote data | `fetchTimestamp.myfetcher <- alwaysCurrent` (exactly this code line) | Anything |
+| Only fetch/create once ever (option 1) | Local function result, no remote data | `fetchTimestamp.myfetcher <- alwaysCurrent` (exactly this code line) | Anything |
 | Only fetch/create once ever (option 2) | Remote file that will never change | `fetchTimestamp.myfetcher <- [any function]` | `Inf days` |
 | Fetch every time | Small dataset updated remotely every 2 hours | `fetchTimestamp.myfetcher <- neverCurrent` | `0 secs` (or omit) |
 | Fetch if >=3 hours have elapsed since last fetch | Big dataset updated remotely every 5 minutes | `fetchTimestamp.myfetcher <- neverCurrent` | `3 hours` |
