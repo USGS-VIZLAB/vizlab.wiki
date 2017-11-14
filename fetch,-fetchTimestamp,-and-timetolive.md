@@ -30,7 +30,7 @@ Here's how to set up your `fetcher` and `timetolive` preference to achieve some 
 
 # `fetchTimestamp` methods
 
-The `fetchTimestamp` method for a viz item is specified by the same viz.yaml argument, `fetcher`, that determines the item's `fetch` method. In other words, every `fetcher` must have both a `fetch` method and a `fetchTimestamp` method. For common and simple use cases, you can set your custom fetchTimestamp method equal to a built-in fetcher like `alwaysCurrent` or `neverCurrent`, whose names describe what those methods assume about the currency of the local timestamp relative to the remote timestamp. Three ways you might define your fetchTimestamp method (the third is a simplified version of `fetchTimestamp.url`):
+The `fetchTimestamp` method for a viz item is specified by the same viz.yaml argument, `fetcher`, that determines the item's `fetch` method. In other words, every `fetcher` must have both a `fetch` method and a `fetchTimestamp` method. For common and simple use cases, you can set your custom fetchTimestamp method equal to a built-in fetcher like `alwaysCurrent` or `neverCurrent`, whose names describe what those methods assume about the currency of the local timestamp relative to the remote timestamp. Three ways you might define your fetchTimestamp method are below. The third is a simplified version of `fetchTimestamp.url`; note the use of the `readTimestamp` and `writeTimestamp` helpers.
 ```r
 fetchTimestamp.myfetcher <- alwaysCurrent
 fetchTimestamp.myfetcher <- neverCurrent
@@ -41,13 +41,13 @@ fetchTimestamp.myfetcher <- function(viz) {
   
   # read the URL header and the current timestamp file
   new.timestamp <- headers(HEAD(url))[['last-modified']]
-  old.timestamp <- readTimestamp(viz)
   
   # Parse the new.timestamp into POSIXct
   new.timestamp <- parse_http_date(new.timestamp)
   attr(new.timestamp, "tzone") <- "UTC"
 
-  # write the new timestamp to the file
+  # write the new timestamp to the file if needed
+  old.timestamp <- readTimestamp(viz)
   if(!is.na(new.timestamp) && (is.na(old.timestamp) || (new.timestamp != old.timestamp))) {
     writeTimestamp(new.timestamp, viz)
   }
