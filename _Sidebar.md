@@ -1,5 +1,5 @@
 * Collaborating
-  * [Sprint rules of engagement](https://github.com/USGS-VIZLAB/vizlab/wiki/Sprint-rules)
+  * [Sprint rules](https://github.com/USGS-VIZLAB/vizlab/wiki/Sprint-rules)
   * [Style guide](https://github.com/USGS-VIZLAB/vizlab/wiki/Style-guide)
 
 * Using vizlab
