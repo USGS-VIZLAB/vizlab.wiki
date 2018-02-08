@@ -1,6 +1,7 @@
 Collaborating
 * [Sprint rules](https://github.com/USGS-VIZLAB/vizlab/wiki/Sprint-rules)
 * [Style guide](https://github.com/USGS-VIZLAB/vizlab/wiki/Style-guide)
+* [Managing notifications](https://github.com/USGS-VIZLAB/vizlab/wiki/Email-notifications)
 
 Using vizlab
 * [Building the project](https://github.com/USGS-VIZLAB/vizlab/wiki/Building-the-project)
