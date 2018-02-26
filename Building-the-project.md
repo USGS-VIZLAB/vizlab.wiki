@@ -54,13 +54,17 @@ vizmake('iris-data') # coming soon
 ```
 If it's a readable file, you can also assign the output to an R object for inspection.
 ```r
-dat <- readData('iris-data')
+dat <- vizmake(iris-data')
 ```
 
 Vizlab also allows you to build individual viz items at the R console by calling the phase-specific function on the viz item:
 ```r
 fetch('iris-data')
 process('cuyahoga')
+```
+and if necessary you can read these items outside the vizlab framework like this:
+```r
+dat <- readData('iris-data')
 ```
 The difference between calling `vizmake` and, say, `process` is that `vizmake` will build any out-of-date upstream dependencies first. Therefore you should usually call `vizmake` rather than `process`, but there might be times when temporarily out-of-date is preferable to waiting a long time for previous steps to build.
 
