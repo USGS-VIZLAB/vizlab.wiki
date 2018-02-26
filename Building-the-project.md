@@ -49,8 +49,8 @@ and the new code will then be available.
 
 With remake, you can call `vizmake` on any viz item and/or its file location. 
 ```r
+vizmake('iris-data')
 vizmake('data/iris.csv')
-vizmake('iris-data') # coming soon
 ```
 If it's a readable file, you can also assign the output to an R object for inspection.
 ```r
