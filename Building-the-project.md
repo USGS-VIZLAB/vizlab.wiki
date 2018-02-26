@@ -7,11 +7,7 @@ If you don't have it, install [`vizlab`](https://github.com/USGS-VIZLAB/vizlab).
 do:
 ```r
 library(vizlab)
-createProfile()
-createMakefiles()
 ```
-
-`createProfile()` may not be necessary if you've worked on vizlab before.
 
 then make sure you have the proper packages and versions installed with:
 ```r
@@ -23,12 +19,20 @@ To get the `svglite` package, use `devtools::install_github("jread-usgs/svglite@
 
 ## Building
 
-Go to the "Build" tab in RStudio. If you don't see the "Build" tab yet, restart RStudio. On that tab you should see a "Build All" option. Click it!
-
-If there are errors, logs with errors are in `.hurricane-irma/vizlab/make/log`. You can often open these using
+Run the following command in R to build the project:
+```r
+vizmake()
 ```
-full_log <- getLog('item-name')
-``` 
+
+You can also just build specific phases:
+```r
+vizmake('Fetch')
+```
+
+or specific viz items:
+```r
+vizmake('county_boundaries_topojson')
+```
 
 Once you are able to complete the build, see https://github.com/USGS-VIZLAB/vizlab/wiki/Previewing-visualizations to view the results.
 
@@ -43,21 +47,22 @@ and the new code will then be available.
 
 ## Debugging with remake
 
-Vizlab allows you to build individual viz items at the R console by calling the phase-specific function on the viz item:
-```r
-fetch('iris-data')
-process('cuyahoga')
-```
-
-With remake, you will also soon be able to call `vizmake` on any viz item and/or its file location. The difference between calling `vizmake` and, say, `process` is that `vizmake` will build any out-of-date upstream dependencies first.
+With remake, you can call `vizmake` on any viz item and/or its file location. 
 ```r
 vizmake('data/iris.csv')
 vizmake('iris-data') # coming soon
 ```
-If it's a data file, you can then call readData on the file name to bring the data into R for inspection.
+If it's a readable file, you can also assign the output to an R object for inspection.
 ```r
 dat <- readData('iris-data')
 ```
+
+Vizlab also allows you to build individual viz items at the R console by calling the phase-specific function on the viz item:
+```r
+fetch('iris-data')
+process('cuyahoga')
+```
+The difference between calling `vizmake` and, say, `process` is that `vizmake` will build any out-of-date upstream dependencies first. Therefore you should usually call `vizmake` rather than `process`, but there might be times when temporarily out-of-date is preferable to waiting a long time for previous steps to build.
 
 When debugging functions within the R or remake systems, you have two good options. You can insert this line within the function you want to debug:
 ```r
@@ -67,7 +72,6 @@ browser()
 or you can tell R to debug a specific function and then run `vizmake`, `publish`, etc. as usual:
 ```r
 debug(vizlab:::visualize.qTDS)
-visualize('cuyahogaFig') # or:
 vizmake('cuyahogaFig')
 ```
 and then when you're done debugging:
