@@ -62,7 +62,7 @@ Vizlab also allows you to build individual viz items at the R console by calling
 fetch('iris-data')
 process('cuyahoga')
 ```
-and if necessary you can read these items outside the vizlab framework like this:
+and if necessary you can read these items outside the remake framework like this:
 ```r
 dat <- readData('iris-data')
 ```
