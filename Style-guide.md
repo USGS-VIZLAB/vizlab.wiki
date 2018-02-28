@@ -10,6 +10,10 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 1. CSS classes and IDs: kebab case, e.g., `fig-text`
 1. JavaScript functions and variables: camel case, e.g., `playButtonInfo`, `runDemo`
 
+## Syntax
+
+1. YAML key-value pairs: avoid quoting keys or values unless necessary.
+
 ## Organization
 
 1. In JavaScript, use namespacing to put related things together and to keep variables localized.
