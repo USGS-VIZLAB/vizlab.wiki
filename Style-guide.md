@@ -12,7 +12,7 @@ Viz collaborations are smoother when we adopt a consistent code style. Here is t
 
 ## Syntax
 
-1. YAML key-value pairs: avoid quoting keys or values unless necessary.
+1. YAML key-value pairs: avoid quoting keys or values unless necessary for proper parsing.
 
 ## Organization
 
